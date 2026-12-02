@@ -13,17 +13,14 @@ En GitHub, abre **Code → Codespaces → Create codespace on main**. Cuando ter
 
 ## Ejecutar con Docker
 
-```powershell
-docker build -t lectorxml-portal:1.5 .
-$env:LECTOR_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Contraseña del lector' -AsSecureString)).Password
-try {
-  docker run --rm -p 127.0.0.1:8080:8080 -e LECTOR_PASSWORD lectorxml-portal:1.5
-} finally {
-  Remove-Item Env:LECTOR_PASSWORD
-}
+Inicia sesión en Docker Hub para descargar la imagen privada.
+
+```sh
+docker pull vyny12/lector-xml:1.5-local
+docker run -d --name lector-xml-local --restart unless-stopped -p 127.0.0.1:8094:8080 vyny12/lector-xml:1.5-local
 ```
 
-Abre [Lector XML en tu computadora](http://127.0.0.1:8080/) e inicia sesión como `lector` con la contraseña que configuraste.
+Abre [Lector XML en tu computadora](http://127.0.0.1:8094/). El lector local abre sin contraseña. Para reanudar el contenedor, usa `docker start lector-xml-local`.
 
 ## Alojar el contenedor
 
