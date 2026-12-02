@@ -2,7 +2,8 @@
 
 Lee archivos XML en el navegador y consulta sus etiquetas, atributos y contenido. El archivo se procesa en el dispositivo.
 
-- [Abrir el lector web privado](https://lector-xml-viny1221.onrender.com/). Usa el usuario `lector` y la contraseña del servicio en [Render](https://dashboard.render.com/web/srv-dc87j6qjnfac73e2kl5g/env).
+- [Abrir el lector privado en Render](https://lector-xml-viny1221.onrender.com/). Usa el usuario `lector` y la contraseña del servicio en [Render](https://dashboard.render.com/web/srv-dc87j6qjnfac73e2kl5g/env).
+- [Abrir el lector privado en GitHub Codespaces](https://improved-halibut-x5x6rjrq7x55h97gj-8080.app.github.dev/). Inicia sesión en GitHub. Si el entorno se pausó, [reanúdalo en Codespaces](https://github.com/codespaces/improved-halibut-x5x6rjrq7x55h97gj).
 - [Descargar APK para Android 8 o posterior](docs/descargas/LectorXML-1.5.apk)
 - [Descargar proyecto para Android Studio](docs/descargas/LectorXML-1.5-proyecto.zip)
 
