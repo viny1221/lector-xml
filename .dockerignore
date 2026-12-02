@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!docker-entrypoint.sh
+!nginx.conf
+!docs/
+!docs/**

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abre documentos XML en el navegador y descarga Lector XML para Android.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f2f5fa">
+  <title>Lector XML</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#lector"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Lector XML</a>
+    <nav class="main-nav" aria-label="Menú principal">
+      <a id="nav-reader" href="#lector">Lector</a>
+      <a id="nav-downloads" href="#descargas">Descargas</a>
+    </nav>
+  </header>
+
+  <main>
+    <span id="android" hidden></span>
+    <section id="descargas" class="downloads-view" aria-labelledby="downloads-heading">
+      <div class="intro">
+        <h1 id="downloads-heading">Descargas</h1>
+        <p>Instala Lector XML o abre el proyecto en Android Studio.</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card">
+          <div class="download-card-copy">
+            <h2>App para Android</h2>
+            <p>Versión 1.5 · Android 8 o posterior</p>
+          </div>
+          <a class="button primary" href="./descargas/LectorXML-1.5.apk" download>Descargar APK</a>
+        </article>
+        <article class="download-card">
+          <div class="download-card-copy">
+            <h2>Proyecto Android Studio</h2>
+            <p>Código fuente para abrir y editar en Android Studio.</p>
+          </div>
+          <a class="button outline" href="./descargas/LectorXML-1.5-proyecto.zip" download>Descargar ZIP</a>
+        </article>
+      </div>
+    </section>
+    <div id="lector">
+      <div class="intro">
+        <h1 id="reader-heading">Visor XML</h1>
+        <p>Consulta la estructura de tu archivo o revisa el código original.</p>
+      </div>
+
+      <section class="workspace" aria-label="Lector de documentos XML">
+        <div class="upload" id="drop-zone" role="group" aria-labelledby="file-controls-title">
+          <div class="upload-copy">
+            <h2 id="file-controls-title">Archivo</h2>
+            <p class="muted">Selecciona o arrastra un XML de hasta 1 MiB.</p>
+          </div>
+          <div class="actions">
+            <input type="file" id="file" accept=".xml,text/xml,application/xml" hidden>
+            <button class="button primary" id="open" type="button">Abrir XML</button>
+          </div>
+          <p class="privacy-note">El archivo se lee en tu navegador.</p>
+        </div>
+
+        <div class="workspace-body">
+          <p id="notice" class="notice" role="status" hidden></p>
+          <div class="empty" id="empty">
+            <span class="empty-symbol" aria-hidden="true">&lt;/&gt;</span>
+            <h2>Ningún XML abierto</h2>
+            <p>El contenido del documento aparecerá aquí.</p>
+          </div>
+
+          <div class="document" id="document" hidden>
+            <div class="document-heading">
+              <div>
+                <h2 id="filename"></h2>
+                <p id="summary" class="muted" role="status"></p>
+              </div>
+              <button type="button" id="save" class="button outline">Guardar copia</button>
+            </div>
+            <div class="tabs" role="group" aria-label="Vista del documento">
+              <button id="structure-tab" type="button" aria-pressed="true" aria-controls="structure">Contenido</button>
+              <button id="source-tab" type="button" aria-pressed="false" aria-controls="source">XML original</button>
+            </div>
+
+            <div id="structure">
+              <label class="filter">
+                <span>Buscar en el contenido</span>
+                <input type="search" id="search" maxlength="160" placeholder="Etiqueta, atributo o valor">
+              </label>
+              <p id="match-count" class="muted match-count" role="status"></p>
+              <ol class="rows" id="rows"></ol>
+            </div>
+            <div id="source" hidden>
+              <pre id="code" tabindex="0" aria-label="Código XML original"></pre>
+            </div>
+            <div class="pager" id="pager" hidden>
+              <button id="previous" type="button" class="button outline">Anterior</button>
+              <p id="page-label" role="status"></p>
+              <button id="next" type="button" class="button outline">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <noscript><p>Activa JavaScript para leer XML en el navegador.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

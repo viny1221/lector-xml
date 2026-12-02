@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lector-xml-viny1221
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: LECTOR_PASSWORD
+        generateValue: true
