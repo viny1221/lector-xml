@@ -2,6 +2,7 @@
 
 Lee archivos XML en el navegador y consulta sus etiquetas, atributos y contenido. El archivo se procesa en el dispositivo.
 
+- [Abrir el lector web privado](https://lector-xml-viny1221.onrender.com/). Usa el usuario `lector` y la contraseña del servicio en [Render](https://dashboard.render.com/web/srv-dc87j6qjnfac73e2kl5g/env).
 - [Descargar APK para Android 8 o posterior](docs/descargas/LectorXML-1.5.apk)
 - [Descargar proyecto para Android Studio](docs/descargas/LectorXML-1.5-proyecto.zip)
 
